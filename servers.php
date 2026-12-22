@@ -1097,9 +1097,16 @@ for ($clientport = CLIENT_PORT; $clientport < CLIENT_PORT + CLIENT_PORTS_TO_TRY;
 		exit;
 	}
 
-	if ($sock = @socket_addrinfo_bind($bind[0])) {
+	$sock = @socket_addrinfo_bind($bind[0]);
+
+	if ($sock !== false) {
 		break;
 	}
+}
+
+if ($sock === false) {
+	echo '{"error":"Cannot bind local socket"}';	// send error message
+	exit;
 }
 
 $timeout_ms = 500;
